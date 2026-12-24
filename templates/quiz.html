@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster - Quiz</title>
+</head>
+<body>
+    <h1>QuizMaster</h1>
+    <h2>Your Quiz</h2>
+    {% if questions %}
+        <form action="submit" method="POST">
+            {% for question in questions %}
+                {% set question_index = loop.index0 %}
+                <div>
+                    <h3>Question {{ loop.index }}: {{ question.question }}</h3>
+
+                    {% for option in question.options %}
+                        <label>
+                            <input 
+                            type="radio" 
+                            name="question_{{ question_index }}" 
+                            value="{{ option }}"
+                            required> 
+                            {{ option }}
+                        </label><br>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <hr>
+            <button type="submit">Submit Answers</button>
+        </form>
+        {% else %}
+        <p>Unable to load questions. Please try again later.</p>
+        <a href="/">Return Home</a>
+    {% endif %}
+</body>
+</html>
