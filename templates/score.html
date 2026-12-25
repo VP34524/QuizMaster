@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster - Your Score</title>
+</head>
+<body>
+    <h1>QuizMaster</h1>
+    <h2>Quiz Completed Successfully!</h2>
+    <h3> your results</h3>
+    <p>
+        Correct Answers: 
+        {{ results.score }}
+    </p>
+
+    <p>
+        Incorrect Answers: 
+        {{ results.incorrect_answers }}
+    </p>
+
+    <p>
+        Total Questions: 
+        {{ results.total_questions }}
+    </p>
+
+    <h2>
+        Your Score: {{ results.percentage }}%
+    </h2>
+
+    <a href="/">Return to Homepage</a>
+
+
+</body>
+</html>
